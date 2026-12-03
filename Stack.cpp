@@ -1,4 +1,4 @@
-#include "GamerStack.h"
+#include "Stack.h"
 
 
 GamerStack::GamerStack()
