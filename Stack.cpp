@@ -1,32 +1,32 @@
 #include "Stack.h"
 
 
-GamerStack::GamerStack()
+Stack::Stack()
 {
 	first = nullptr;
 	elementNum = 0;
 }
 
-GamerStack::GamerStack(int firstData)
+Stack::Stack(int firstData)
 {
 	Node* firstNode = new Node(firstData);
 	first = firstNode;
 	elementNum = 1;
 }
 
-GamerStack::GamerStack(GamerStack& copyStack)
+Stack::Stack(GamerStack& copyStack)
 {
 	first = copyStack.getFirst();
 	elementNum = copyStack.getElementNum();
 }
 
-Node* GamerStack::getFirst()
+Node* Stack::getFirst()
 {
 	return first;
 }
 
 
-void GamerStack::push(int data)
+void Stack::push(int data)
 {
 	if (first != nullptr) {
 		Node* newFirst = new Node(data);
@@ -41,7 +41,7 @@ void GamerStack::push(int data)
 
 }
 
-int GamerStack::pop()
+int Stack::pop()
 {
 	Node* newFirst = first->getNext();
 	int dataToReturn = first->getData();
@@ -54,7 +54,7 @@ int GamerStack::pop()
 	return dataToReturn;
 }
 
-std::string GamerStack::isEmpty() const
+std::string Stack::isEmpty() const
 {
 	if (first == nullptr) {
 		return "The stack is empty!";
@@ -64,7 +64,7 @@ std::string GamerStack::isEmpty() const
 	}
 }
 
-int GamerStack::getElementNum() const
+int Stack::getElementNum() const
 {
 	return elementNum;
 }
@@ -101,7 +101,7 @@ void GamerStack::remove(int index)
 	}
 }
 
-void GamerStack::clearStack()
+void Stack::clearStack()
 {
 	if (first != nullptr) {
 		int numOfElements = elementNum;
@@ -116,7 +116,7 @@ void GamerStack::clearStack()
 	}
 }
 
-void GamerStack::printStack() const
+void Stack::printStack() const
 {
 	if (first != nullptr) {
 		std::cout << "Gamer Stack printout:" << std::endl;
@@ -133,7 +133,7 @@ void GamerStack::printStack() const
 	}
 }
 
-void GamerStack::saveStack() const
+void Stack::saveStack() const
 {
 	if (first != nullptr) {
 		std::ofstream save;
@@ -157,7 +157,7 @@ void GamerStack::saveStack() const
 	}
 }
 
-GamerStack::~GamerStack()
+Stack::~Stack()
 {
 	if (first != nullptr) {
 		int numOfElements = elementNum;
